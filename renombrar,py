@@ -1,0 +1,20 @@
+import os
+
+carpeta = r"C:\Users\PC\Desktop\prueba" 
+
+archivos = os.listdir(carpeta)
+
+contador = 1
+
+for archivo in archivos:
+    ruta_vieja = os.path.join(carpeta, archivo)
+    
+    if os.path.isfile(ruta_vieja):
+        extension = archivo.split(".")[-1]
+        nuevo_nombre = f"archivo_{contador}.{extension}"
+        ruta_nueva = os.path.join(carpeta, nuevo_nombre)
+        
+        os.rename(ruta_vieja, ruta_nueva)
+        contador += 1
+
+print("Listo, archivos renombrados 😎")
